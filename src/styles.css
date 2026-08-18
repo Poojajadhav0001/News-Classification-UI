@@ -1,0 +1,148 @@
+:root {
+  color-scheme: light;
+  --page-bg: #eef4ff;
+  --page-tint: #ffffff;
+  --surface: #ffffff;
+  --ink: #111827;
+  --muted: #6b7280;
+  --secondary: #2563eb;
+  --accent: #7c3aed;
+  --success: #15803d;
+  --border: #e5e7eb;
+  --border-strong: #d1d5db;
+  --soft-blue: #e0edff;
+  --soft-purple: #efe7ff;
+  --soft-pink: #fff1f2;
+  --soft-yellow: #fff7dd;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  min-width: 320px;
+  font-family: "Segoe UI", Arial, sans-serif;
+  color: var(--ink);
+  background:
+    radial-gradient(circle at top left, rgba(124, 58, 237, 0.12), transparent 22%),
+    radial-gradient(circle at top right, rgba(37, 99, 235, 0.12), transparent 25%),
+    linear-gradient(180deg, #eef4ff 0%, #f7f9ff 40%, #f9fafb 100%);
+}
+
+a {
+  color: inherit;
+}
+
+button,
+input {
+  font: inherit;
+}
+
+#root {
+  min-height: 100vh;
+}
+
+.app-shell {
+  width: min(1100px, calc(100% - 2rem));
+  margin: 0 auto;
+  padding: 1.5rem 0 2rem;
+}
+
+
+
+
+.controls-panel,
+.prompt-panel {
+  margin-top: 1rem;
+  padding: 1.25rem;
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  background: rgba(255, 255, 255, 0.92);
+  box-shadow: 0 10px 24px rgba(15, 23, 42, 0.05);
+}
+
+.controls-copy h2,
+.prompt-panel h3 {
+  margin: 0.35rem 0 0.5rem;
+  font-size: clamp(1.5rem, 3vw, 2rem);
+  line-height: 1.2;
+}
+
+.controls-description {
+  margin: 0;
+  max-width: 60ch;
+  color: var(--muted);
+  line-height: 1.55;
+}
+
+.controls-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1.2fr) auto;
+  gap: 0.85rem;
+  align-items: end;
+  margin-top: 1rem;
+}
+
+.search-field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+  font-weight: 600;
+}
+
+.search-field span {
+  font-size: 0.92rem;
+}
+
+.search-field input {
+  min-height: 44px;
+  padding: 0 1rem;
+  border: 1px solid var(--border-strong);
+  border-radius: 10px;
+  background: #fff;
+  color: var(--ink);
+  outline: none;
+}
+
+.search-field input:focus {
+  border-color: var(--secondary);
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12);
+}
+
+.prompt-panel {
+  display: grid;
+  grid-template-columns: minmax(0, 0.8fr) minmax(280px, 1.2fr);
+  gap: 0.85rem;
+  align-items: start;
+}
+
+.prompt-panel pre {
+  margin: 0;
+  padding: 1rem;
+  overflow-x: auto;
+  border-radius: 12px;
+  background: linear-gradient(135deg, var(--soft-blue), var(--soft-purple));
+  color: var(--ink);
+  border: 1px solid var(--border);
+  font-family: Consolas, "Courier New", monospace;
+  line-height: 1.55;
+  white-space: pre-wrap;
+}
+
+@media (max-width: 920px) {
+  .app-shell {
+    width: min(1180px, calc(100% - 1rem));
+    padding-top: 0.5rem;
+  }
+
+  .controls-row,
+  .prompt-panel {
+    grid-template-columns: 1fr;
+  }
+}
